@@ -69,12 +69,12 @@
 [data-accent="lime"]{--accent:#B8F23A;--accent-ink:#1B1A17}
 
 /* 色调体系（Material You 风格的 tonal palette） */
-.tone-0{--t-bg:#FFE0D1;--t-ink:#B03A12;--t-solid:#FF6B3D}
-.tone-1{--t-bg:#D6EAFF;--t-ink:#14599A;--t-solid:#3A9DFF}
-.tone-2{--t-bg:#FFEFAE;--t-ink:#7A5C00;--t-solid:#FFBF00}
-.tone-3{--t-bg:#CFF3DF;--t-ink:#11694A;--t-solid:#1FBF78}
-.tone-4{--t-bg:#E6DCFF;--t-ink:#5638AC;--t-solid:#8B68FF}
-.tone-5{--t-bg:#FFD8E5;--t-ink:#A81C50;--t-solid:#FF4F8B}
+.tone-0{--t-bg:#FFE0D1;--t-ink:#B03A12;--t-solid:#FF6B3D;--t-on:#fff}
+.tone-1{--t-bg:#D6EAFF;--t-ink:#14599A;--t-solid:#3A9DFF;--t-on:#fff}
+.tone-2{--t-bg:#FFEFAE;--t-ink:#7A5C00;--t-solid:#FFBF00;--t-on:#3A2B00}
+.tone-3{--t-bg:#CFF3DF;--t-ink:#11694A;--t-solid:#1FBF78;--t-on:#fff}
+.tone-4{--t-bg:#E6DCFF;--t-ink:#5638AC;--t-solid:#8B68FF;--t-on:#fff}
+.tone-5{--t-bg:#FFD8E5;--t-ink:#A81C50;--t-solid:#FF4F8B;--t-on:#fff}
 [data-theme="dark"] .tone-0{--t-bg:#42241A;--t-ink:#FFB398}
 [data-theme="dark"] .tone-1{--t-bg:#1B3350;--t-ink:#9FCFFF}
 [data-theme="dark"] .tone-2{--t-bg:#443A12;--t-ink:#FFDC6B}
@@ -357,22 +357,39 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:8px;b
 .empty{grid-column:1/-1;padding:34px;text-align:center;color:var(--ink-2);border-radius:var(--r-md);background:var(--glass-strong)}
 .empty a{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}
 
-/* 书架：一个学科一层，一条链接一本书 */
-.shelves{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:46px 0;margin-top:38px}
-.shelf{display:flex;flex-direction:column;gap:14px}
-.shelf-label{display:flex;align-items:baseline;gap:8px;padding:0 22px}
-.shelf-label b{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
-.shelf-label small{font-size:12.5px;color:var(--ink-3)}
-.books{display:flex;align-items:flex-end;gap:0 7px;padding:0 18px;border-bottom:8px solid var(--ink);box-shadow:0 16px 18px -16px rgba(0,0,0,.45)}
-.book{position:relative;flex:none;width:var(--w,56px);height:var(--h,200px);display:flex;flex-direction:column;align-items:center;padding:0 0 12px;border-radius:4px 4px 0 0;background:var(--t-bg);color:var(--t-ink);transition:transform .45s var(--spring),background .3s,color .3s,box-shadow .35s}
-.bk-band{align-self:stretch;flex:none;height:14px;border-radius:4px 4px 0 0;background:var(--t-solid)}
-.bk-t{flex:1;min-height:0;margin-top:16px;writing-mode:vertical-rl;font-size:15px;font-weight:700;letter-spacing:.06em;line-height:1;overflow:hidden;text-overflow:ellipsis}
-.bk-go{flex:none;margin-top:10px;opacity:.55}
-.bk-go svg{width:14px;height:14px}
-.book:hover,.book:focus-visible{transform:translateY(-14px);background:var(--t-solid);color:#1B1A17;box-shadow:0 18px 22px -14px rgba(0,0,0,.45)}
-.book:hover .bk-band,.book:focus-visible .bk-band{background:#1B1A17}
-.book:active{transform:translateY(-8px)}
-.sk-b{flex:none;width:54px;height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(100deg,var(--glass-strong) 30%,transparent 50%,var(--glass-strong) 70%) 0 0/250% 100%;animation:shimmer 1.4s linear infinite}
+/* 书架（参考项目 Study.tsx / index.css）：每行 N 本书，下面一块隔板 */
+.shelf{position:relative;z-index:1;padding-top:56px}
+.books{display:flex;align-items:flex-end;gap:12px;padding:0 14px}
+.book{
+  --h:var(--bh,290px);position:relative;flex:0 0 calc((100% - (var(--n) - 1)*12px)/var(--n));min-width:0;height:var(--h);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 8px 16px;
+  border-radius:14px 14px 5px 5px;color:var(--t-on);
+  background:
+    radial-gradient(circle at 80% 112%,rgba(255,255,255,.28) 0 26%,transparent 27%),
+    linear-gradient(90deg,rgba(0,0,0,.16),transparent 13%,transparent 84%,rgba(255,255,255,.18)),
+    var(--t-solid);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,-8px 12px 22px -12px rgba(0,0,0,.45);
+  transform-origin:50% 100%;
+  transition:transform .6s var(--spring),box-shadow .45s var(--ease);
+}
+.book::before,.book::after{content:"";position:absolute;left:0;right:0;height:7px;border-block:1.5px solid currentColor;opacity:.4}
+.book::before{top:58px}
+.book::after{bottom:64px}
+.book:hover{z-index:5;transform:translateY(-24px) rotate(-2.2deg);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,-14px 30px 30px -14px rgba(0,0,0,.5)}
+.book:active{transform:translateY(-10px) scale(.97);transition-duration:.15s}
+.b-tag{position:relative;z-index:1;flex:none;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.26);backdrop-filter:blur(4px)}
+.tone-2 .b-tag{background:rgba(0,0,0,.1)}
+.b-title{position:relative;z-index:1;flex:1;min-height:0;margin:30px 0 26px;overflow:hidden;writing-mode:vertical-rl;font-weight:900;font-size:21px;letter-spacing:.06em;line-height:1.3;max-width:100%}
+.b-go{position:relative;z-index:1;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.28);transition:transform .55s var(--spring),background .3s}
+.tone-2 .b-go{background:rgba(0,0,0,.1)}
+.b-go svg{width:16px;height:16px}
+.book:hover .b-go{transform:rotate(45deg) scale(1.1);background:var(--ink);color:var(--bg)}
+.b-no{position:absolute;z-index:0;left:50%;bottom:100px;transform:translateX(-50%);font-family:var(--f-display);font-weight:800;font-size:54px;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.22;pointer-events:none}
+.b-tip{position:absolute;left:50%;top:-40px;z-index:6;transform:translate(-50%,8px) scale(.9);padding:5px 12px;border-radius:999px;font-family:var(--f-mono);font-size:11px;font-weight:500;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s,transform .5s var(--spring)}
+.book:hover .b-tip{opacity:1;transform:translate(-50%,0) scale(1)}
+.plank{height:18px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 22%,transparent),color-mix(in srgb,var(--ink) 9%,transparent));box-shadow:0 20px 26px -14px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.4) inset}
+.sk-shelf{display:flex;align-items:flex-end;gap:12px;padding:56px 14px 0;position:relative;z-index:1}
+.sk-shelf .sk{flex:1;height:var(--h);border-radius:14px 14px 5px 5px}
 
 /* ============================================================
    关于（Bento）
@@ -508,9 +525,14 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:8px;b
   .hero{padding-top:118px}
   .sec{padding-top:84px}
   .study{padding:30px 18px;border-radius:36px}
-  .shelves{gap:34px 0;margin-top:30px}
-  .books{padding:0 10px;gap:0 5px}
-  .shelf-label{padding:0 12px}
+  .books{gap:8px;padding:0 4px}
+  .book{--h:calc(var(--bh,290px)*.8);flex-basis:calc((100% - (var(--n) - 1)*8px)/var(--n));padding:14px 4px 12px}
+  .book::before{top:48px}.book::after{bottom:54px}
+  .b-title{font-size:17px;margin:24px 0 20px}
+  .b-no{font-size:38px;bottom:84px}
+  .b-tag{font-size:10.5px;padding:2px 8px}
+  .b-go{width:30px;height:30px}
+  .sk-shelf .sk:nth-child(n+4){display:none}
   .tile{padding:24px;min-height:190px;border-radius:30px}
   .bento{gap:12px}
   .t-bio,.t-term{grid-column:span 2}
@@ -616,7 +638,7 @@ html[data-motion="off"] .blob,html[data-motion="off"] .ring,html[data-motion="of
           <p>英语、数理化生，还有高考志愿。平时用得上的学习小站，都收在这里。</p>
         </div>
         <div class="filters" id="filters"></div>
-        <div id="studyBody"><div class="shelves"><div class="shelf"><div class="books"><i class="sk-b" style="--h:190px"></i><i class="sk-b" style="--h:230px"></i><i class="sk-b" style="--h:205px"></i><i class="sk-b" style="--h:240px"></i><i class="sk-b" style="--h:200px"></i></div></div></div>
+        <div id="studyBody"><div class="sk-shelf"><div class="sk" style="--h:296px"></div><div class="sk" style="--h:270px"></div><div class="sk" style="--h:312px"></div><div class="sk" style="--h:282px"></div><div class="sk" style="--h:304px"></div><div class="sk" style="--h:264px"></div></div></div>
       </div>
     </div>
   </section>
@@ -856,28 +878,38 @@ html[data-motion="off"] .blob,html[data-motion="off"] .ring,html[data-motion="of
     STUDY.forEach(function (s) { (s.items || []).forEach(function (it) { out.push({ it: it, sec: s, sub: subjectOf(it) }); }); });
     return out;
   }
-  function hashOf(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
-  function bookHTML(x) {
-    var t = x.it.title || '', h = hashOf(t), len = Math.min(t.length, 14);
-    var H = Math.max(176, Math.min(268, 96 + len * 15 + (h % 5) * 6)), W = 54 + (h >> 3) % 3 * 4;
-    return '<a class="book" style="--h:' + H + 'px;--w:' + W + 'px" href="' + esc(x.it.url) + '" title="' + esc(t) + '">' +
-      '<i class="bk-band"></i><span class="bk-t">' + esc(t) + '</span><span class="bk-go">' + ARROW + '</span></a>';
-  }
-  function renderStudy() {
-    var all = studyItems(), body = $('#studyBody'), fl = $('#filters');
+  var BOOK_H = [296, 270, 312, 282, 304, 264];
+  var perRow = function () { return innerWidth > 1020 ? 6 : innerWidth > 760 ? 4 : 3; };
+  var shelfPer = 0;
+  function renderStudy(animate) {
+    var all = studyItems(), body = $('#studyBody'), fl = $('#filters'), per = shelfPer = perRow();
     var cntMain = $('#cntStudy'); if (cntMain) { cntMain.dataset.count = all.length; if (cntMain._seen) countUp(cntMain, all.length); }
-    fl.innerHTML = '';
     if (!all.length) {
-      body.innerHTML = '<div class="empty">学习大厅暂时没加载出来。<br><a href="./page/study/">直接打开学习大厅</a></div>'; return;
+      body.innerHTML = '<div class="empty">学习大厅暂时没加载出来。<br><a href="./page/study/">直接打开学习大厅</a></div>'; fl.innerHTML = ''; return;
     }
-    var groups = {}, order = [];
-    all.forEach(function (x) { var n = x.sub.n; if (!groups[n]) { groups[n] = { t: x.sub.t, list: [] }; order.push(n); } groups[n].list.push(x); });
-    body.innerHTML = '<div class="shelves">' + order.map(function (n, i) {
-      var g = groups[n];
-      return '<div class="shelf tone-' + g.t + ' rv" style="--d:' + (i * .06).toFixed(2) + 's"><div class="shelf-label"><b>' + esc(n) + '</b><small>' + g.list.length + ' 本</small></div>' +
-        '<div class="books">' + g.list.map(bookHTML).join('') + '</div></div>';
-    }).join('') + '</div>';
-    reveal(body);
+    var counts = {}; all.forEach(function (x) { counts[x.sub.n] = (counts[x.sub.n] || 0) + 1; });
+    var names = Object.keys(counts);
+    if (studyFilter !== '全部' && !counts[studyFilter]) studyFilter = '全部';
+    fl.innerHTML = names.length > 1 ? ['全部'].concat(names).map(function (n) {
+      return '<button class="chip ripple' + (n === studyFilter ? ' on' : '') + '" data-f="' + esc(n) + '">' + esc(n) + '<small>' + (n === '全部' ? all.length : counts[n]) + '</small></button>';
+    }).join('') : '';
+    var cls = animate ? 'pop' : 'rv', html = '', multi = STUDY.length > 1;
+    STUDY.forEach(function (sec) {
+      var list = (sec.items || []).map(function (it) { return { it: it, sub: subjectOf(it) }; })
+        .filter(function (x) { return studyFilter === '全部' || x.sub.n === studyFilter; });
+      if (!list.length) return;
+      if (multi) html += '<div class="sub-title">' + esc(sec.name) + '</div>';
+      for (var r = 0; r < list.length; r += per) {
+        html += '<div class="shelf"><div class="books" style="--n:' + per + '">' + list.slice(r, r + per).map(function (x, j) {
+          var n = r + j;
+          return '<a class="book spot ' + cls + ' tone-' + x.sub.t + '" style="--d:' + (Math.min(j, 8) * .06).toFixed(2) + 's;--bh:' + BOOK_H[(n * 5 + 1) % BOOK_H.length] + 'px" href="' + esc(x.it.url) + '" title="' + esc(x.it.title) + '">' +
+            '<span class="b-tip">' + esc(showUrl(x.it.url)) + '</span><span class="b-no">' + pad2(n + 1) + '</span><span class="b-tag">' + esc(x.sub.n) + '</span>' +
+            '<b class="b-title">' + esc(x.it.title) + '</b><span class="b-go">' + ARROW + '</span></a>';
+        }).join('') + '</div><div class="plank"></div></div>';
+      }
+    });
+    body.innerHTML = html;
+    if (!animate) reveal(body);
   }
   async function loadStudy() {
     try {
@@ -1002,7 +1034,7 @@ html[data-motion="off"] .blob,html[data-motion="off"] .ring,html[data-motion="of
     setSec(cur);
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', function () { moveInd(); rotorFit(); });
+  addEventListener('resize', function () { moveInd(); rotorFit(); if (STUDY.length && perRow() !== shelfPer) renderStudy(false); });
 
   /* ---------- 轮播关键词 ---------- */
   var WORDS = ['好玩的网页', '实用的工具', '学习的小站', '奇怪的想法'], wi = 0, rotor = $('#rotor'), track = $('#rotorTrack');
